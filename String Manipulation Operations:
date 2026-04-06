@@ -1,0 +1,76 @@
+include<stdio.h>
+int main()
+{
+int choice,i,length;
+char str[100];
+  do{
+  printf("------- String manipulation operation-----\n");
+  printf("1.Reverse a string\n");
+  printf("2.Convert string to uppercase\n");
+  printf("3.Convert string to lowercase\n");
+  printf("4.Find length of a String\n");
+  printf("5. Exit the program\n");
+  printf("enter your choice:");
+  scanf("%d",&choice);
+  if(choice > 0 && choice < 5)
+      {
+        printf("enter your string:[1-5]\n");
+        scanf("%s",str);
+        length = 0;
+        while(str[length] != '\0')
+        {
+        length++;
+        }
+      }
+  
+  switch(choice) {
+  
+  
+      case 1:{
+      printf("original string:%s\n",str);
+      printf("In reverse string\n");
+      for(i = length; i>=0; i--)
+      {
+          printf("%c",str[i]); 
+      }
+     
+      
+      } printf("\n");
+            break;
+      case 2:{
+                printf("original string:%s\n",str);
+                printf("\n  upper to lower case");
+                for(i=0; i<length; i++ )
+                {
+                  if(str[i]>='A' && str[i]<='Z')
+                  {printf("%c",str[i]+32);}
+                  else{printf("%c",str[i]);}
+                }
+                
+              }printf("\n");
+            break;
+      case 3:{
+                printf("\n original string:%s",str);
+                printf("\n lower to upper case");
+                for(i=0;i<length ;i++ )
+                {
+                  if(str[i]>='a' && str[i]<='z')
+                  {printf("%c",str[i]-32);}
+                  else{printf("%c",str[i]);}
+                }
+                
+              }printf("\n");
+            break;
+      case 4:{
+              printf("\n original string:%s",str);
+              printf("\n length of string is %d",length);
+              }printf("\n");
+            break;
+      case 5:{
+                printf("exit the program");
+              }
+            break;
+      default:{printf("\nenter a valid choice");}
+  }
+} while(choice != 5);
+}
